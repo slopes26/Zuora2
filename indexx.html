@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First 30 Days · Insight Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --color-forest: #103426;
+  --color-teal: #00d2b9;
+  --color-navy: #041b2e;
+  --color-cloud: #f1f5f8;
+  --color-silver: #d2dee7;
+  --color-mint: #b8efe6;
+  --color-sand: #ebd5ba;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-greys-200: #e5e7eb;
+  --color-greys-300: #d1d5db;
+  --color-greys-500: #6b7280;
+  --color-greys-700: #374151;
+  --color-greys-800: #1f2937;
+
+  --font-primary: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --font-secondary: "IBM Plex Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 50px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-secondary);
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--color-cloud);
+  color: var(--color-black);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* ================ HERO (Forest) ================ */
+.hero {
+  background: var(--color-forest);
+  color: var(--color-white);
+  padding: 56px 40px 48px;
+  border-radius: 0 0 24px 24px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(0, 210, 185, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow.on-dark {
+  color: var(--color-teal);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.hero h1 {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  color: var(--color-white);
+}
+
+.hero .lede {
+  font-family: var(--font-secondary);
+  font-size: 18px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 620px;
+  margin: 0;
+}
+
+.hero .stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.stat .value {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--color-teal);
+  letter-spacing: -0.01em;
+}
+
+/* ================ CONTENT ================ */
+.content {
+  padding: 0 24px 80px;
+}
+
+/* ================ CARD ================ */
+.bucket {
+  background: var(--color-white);
+  border: 1px solid var(--color-silver);
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: border-color 0.3s var(--ease-out);
+}
+
+.bucket:hover {
+  border-color: var(--color-greys-300);
+}
+
+.bucket.open {
+  border-color: var(--color-forest);
+}
+
+.bucket-header {
+  width: 100%;
+  padding: 24px 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.3s var(--ease-out);
+}
+
+.bucket-header:hover {
+  background: var(--color-cloud);
+}
+
+.bucket-header-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.bucket-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-greys-500);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bucket-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--color-forest);
+  color: var(--color-white);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.bucket-title {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0 0 8px;
+  color: var(--color-black);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.count-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  background: var(--color-teal);
+  color: var(--color-forest);
+  padding: 3px 10px;
+  border-radius: 50px;
+  text-transform: uppercase;
+}
+
+.bucket-subtitle {
+  font-family: var(--font-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-greys-700);
+  margin: 0;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-greys-500);
+  transition: transform 0.3s var(--ease-out);
+  margin-top: 24px;
+}
+
+.bucket.open .chevron {
+  transform: rotate(90deg);
+  color: var(--color-forest);
+}
+
+.bucket-body {
+  display: none;
+  padding: 0 28px 28px;
+}
+
+.bucket.open .bucket-body {
+  display: block;
+}
+
+/* Why box - the reasoning */
+.why-box {
+  background: var(--color-cloud);
+  border-left: 3px solid var(--color-teal);
+  padding: 18px 20px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 0 0 28px;
+}
+
+.why-box .why-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+  margin: 0 0 8px;
+}
+
+.why-box p {
+  font-family: var(--font-secondary);
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--color-black);
+}
+
+/* Section within bucket */
+.section {
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--color-greys-200);
+}
+
+.section:first-of-type {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-greys-500);
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-eyebrow .count {
+  color: var(--color-greys-300);
+  font-weight: 400;
+}
+
+/* Tags (Maps to) */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 50px;
+  background: var(--color-mint);
+  color: var(--color-forest);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tag .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-teal);
+}
+
+/* Lists */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list-item {
+  display: flex;
+  gap: 14px;
+  padding: 10px 0;
+  font-family: var(--font-secondary);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-greys-800);
+}
+
+.list-item + .list-item {
+  border-top: 1px solid var(--color-greys-200);
+}
+
+.list-icon {
+  flex-shrink: 0;
+  margin-top: 4px;
+  width: 16px;
+  height: 16px;
+}
+
+.icon-known {
+  color: var(--color-teal);
+}
+
+.icon-whitespace {
+  color: var(--color-silver);
+}
+
+/* Findings */
+.finding {
+  background: #fefaed;
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  font-family: var(--font-secondary);
+  position: relative;
+}
+
+.finding-text {
+  margin: 0 32px 8px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-black);
+}
+
+.finding-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-greys-500);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.finding-meta .sep {
+  color: var(--color-greys-300);
+}
+
+.finding-tag {
+  background: var(--color-mint);
+  color: var(--color-forest);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.finding-delete {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-greys-500);
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.finding-delete:hover {
+  color: var(--color-black);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Add button */
+.add-btn {
+  width: 100%;
+  padding: 16px;
+  background: transparent;
+  border: 1px dashed var(--color-silver);
+  border-radius: var(--radius-md);
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--color-greys-700);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.add-btn:hover {
+  background: var(--color-cloud);
+  border-color: var(--color-forest);
+  border-style: solid;
+  color: var(--color-forest);
+}
+
+/* Add form */
+.add-form {
+  background: var(--color-cloud);
+  border: 1px solid var(--color-silver);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-top: 4px;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-greys-500);
+  margin: 0 0 8px;
+}
+
+.form-label + .form-label {
+  margin-top: 14px;
+}
+
+.add-form textarea,
+.add-form input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--color-silver);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-secondary);
+  font-size: 15px;
+  background: var(--color-white);
+  color: var(--color-black);
+  transition: border-color 0.2s var(--ease-out);
+}
+
+.add-form textarea:focus,
+.add-form input:focus {
+  outline: none;
+  border-color: var(--color-forest);
+}
+
+.add-form textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: var(--font-secondary);
+  line-height: 1.5;
+}
+
+.add-form textarea::placeholder,
+.add-form input::placeholder {
+  color: var(--color-greys-500);
+  font-style: italic;
+}
+
+.tag-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.tag-option {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 11px;
+  border-radius: 50px;
+  background: var(--color-white);
+  border: 1px solid var(--color-silver);
+  color: var(--color-greys-700);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+}
+
+.tag-option:hover {
+  border-color: var(--color-forest);
+  color: var(--color-forest);
+}
+
+.tag-option.active {
+  background: var(--color-mint);
+  border-color: var(--color-forest);
+  color: var(--color-forest);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: var(--radius-pill);
+  padding: 12px 22px;
+  cursor: pointer;
+  border: 2px solid var(--color-black);
+  transition: all 0.3s var(--ease-out);
+  line-height: 1;
+}
+
+.btn-primary {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-black);
+}
+
+.btn-outline:hover {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+footer {
+  margin-top: 24px;
+  padding: 32px 8px;
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  color: var(--color-greys-500);
+  text-align: center;
+  line-height: 1.5;
+}
+
+footer strong {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+  font-weight: 500;
+}
+
+/* ================ MOBILE ================ */
+@media (max-width: 640px) {
+  .hero {
+    padding: 40px 24px 36px;
+    border-radius: 0 0 16px 16px;
+    margin-bottom: 24px;
+  }
+  .hero h1 { font-size: 32px; }
+  .hero .lede { font-size: 16px; }
+  .hero .stats { gap: 24px; }
+  .stat .value { font-size: 20px; }
+
+  .content { padding: 0 16px 60px; }
+
+  .bucket-header {
+    padding: 20px 20px;
+    gap: 12px;
+  }
+  .bucket-title { font-size: 22px; }
+  .bucket-subtitle { font-size: 14px; }
+  .bucket-body { padding: 0 20px 20px; }
+  .why-box { padding: 14px 16px; }
+  .why-box p { font-size: 15px; }
+  .list-item { font-size: 14px; }
+  .add-form { padding: 16px; }
+  .form-actions { flex-direction: column; }
+  .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <p class="eyebrow on-dark">FIRST 30 DAYS · INSIGHT MAP</p>
+    <h1>What I know. Where I still need to look.</h1>
+    <p class="lede">Five buckets, each tied to a leadership priority. Each one opens with why it matters, what the data already tells me, the questions still open, and space to log what I find along the way.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="label">Buckets</span>
+        <span class="value">5</span>
+      </div>
+      <div class="stat">
+        <span class="label">Findings logged</span>
+        <span class="value" id="stat-findings">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">Priorities tracked</span>
+        <span class="value">6</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ CONTENT ============ -->
+  <main class="content" id="buckets"></main>
+
+  <footer>
+    <p><strong>Working doc</strong></p>
+    <p>Findings save automatically and persist between sessions. Priorities pulled from Darren's week-one signals.</p>
+  </footer>
+
+</div>
+
+<!-- ============ SVG ICON DEFS ============ -->
+<svg style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="9 12 11 14 15 10"/>
+    </symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="12" y1="5" x2="12" y2="19"/>
+      <line x1="5" y1="12" x2="19" y2="12"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+const PRIORITIES = [
+  { id: 'retain',   label: 'Retain and grow customers' },
+  { id: 'pipeline', label: 'Weighted pipeline' },
+  { id: 'cfo',      label: 'CFO-level conversations' },
+  { id: 'ttv',      label: 'Time to value' },
+  { id: 'talent',   label: 'SDR talent progression' },
+  { id: 'partner',  label: 'Strategic partnership' },
+];
+
+const BUCKETS = [
+  {
+    id: 'pipeline',
+    num: '01',
+    eyebrow: 'Bucket 01 · Account selection',
+    title: 'Pipeline strategy',
+    subtitle: 'How we pick and attack accounts.',
+    why: "Darren said retention and weighted pipeline are his two outcomes. Both start with the list. If the book is wrong, better sequences don't save it.",
+    mapsTo: ['pipeline', 'retain'],
+    known: [
+      "Dana set a $400M revenue filter as the main account cut. Nobody in the room could explain the logic beyond \"it's the cut.\" Revenue alone is a weak proxy for fit.",
+      "Closed-lost and S9 opportunities sit underused. These are the warmest non-customers on the list and nobody is running a play on them.",
+      "Product persona outreach went 9 months with zero meetings. The play isn't cold. It's dead.",
+      "Revenue mix is 25/75 new biz to expansion. SDRs are staffed for the 25%, so we sit out most of the revenue motion."
+    ],
+    whitespace: [
+      "What signals beyond revenue predict a real conversation? Funding round, new CFO, S-1 filing, a peer rolling out Zuora.",
+      "Outside SaaS, which segments actually convert and which burn rep time? Manufacturing specifically needs its own look.",
+      "Does an install-base SDR motion exist today? If not, that's leverage worth naming.",
+      "How does expansion pipeline get sourced right now? AE cold, CSM handoff, or something else?",
+      "Where does a CFO conversation actually happen today? I haven't seen one yet."
+    ]
+  },
+  {
+    id: 'process',
+    num: '02',
+    eyebrow: 'Bucket 02 · Execution',
+    title: 'Process discipline',
+    subtitle: 'Where intended work turns into completed work.',
+    why: "Effort isn't the problem. The drop between intended and completed work is where the pipeline leaks.",
+    mapsTo: ['pipeline'],
+    known: [
+      "300 to 400 overdue call tasks stacked up after webinar invites. That isn't one rep behind. That's a system that doesn't force a day to close out.",
+      "One workflow showed 51 calls completed against 258 initial emails. A 20% follow-up rate means the sequence isn't really running.",
+      "Reps consistently drop off at the day-4 call. I don't yet know if that's calendar conflict, training, or the call never getting prioritized.",
+      "MQL routing has duplicate notifications going to Lauren and Kelly. Somebody is doing double work.",
+      "Lead conversion and round-robin is still manual."
+    ],
+    whitespace: [
+      "Where does day-4 actually fall apart? Calendar? Training? Is the call even on the task list at the right time?",
+      "Are overdue tasks concentrated in a few reps or spread evenly? Different problem, different fix.",
+      "What does task hygiene look like in Sarah's pod? They hit numbers, so they're doing something different.",
+      "What MQL-to-SQL SLA exists today and who owns the miss when it slips?"
+    ]
+  },
+  {
+    id: 'operating',
+    num: '03',
+    eyebrow: 'Bucket 03 · Team design',
+    title: 'Operating model',
+    subtitle: 'Pod structure, AE partnership, talent path.',
+    why: "If one pod consistently outperforms, the question isn't what works. It's why hasn't it spread. That is my job to answer.",
+    mapsTo: ['talent', 'pipeline'],
+    known: [
+      "Sarah's pod is ahead of the others. Same tooling, different output.",
+      "Named account reps get tighter AE collaboration by design. Open territory reps don't get the same setup.",
+      "Open territory reps are missing dedicated AE research support and consistent qualification standards.",
+      "Darren called the SDR talent path \"college to pros, no minor leagues.\" There is no real mid-market step to grow into."
+    ],
+    whitespace: [
+      "What specifically does Sarah's pod do that others don't? Sequence discipline, AE rhythm, account selection, or all three?",
+      "How much of the delta is the operating model vs. rep talent? I need to separate these before I recommend anything.",
+      "What would a mid-market SDR role look like at Zuora? Is there appetite to build one?",
+      "On open territory, how do AE partnerships actually get assigned? Formal process or ad hoc?"
+    ]
+  },
+  {
+    id: 'messaging',
+    num: '04',
+    eyebrow: 'Bucket 04 · Messaging',
+    title: 'Experimentation and messaging',
+    subtitle: 'How the team learns what actually works.',
+    why: "If every email is custom, you can't tell what works. The team is putting in effort and learning nothing systematic from it.",
+    mapsTo: ['pipeline', 'cfo'],
+    known: [
+      "Reps spend 5 to 10 minutes per message. At that pace, testing is impossible.",
+      "Sequences get built account by account, not in cohorts. That's craft, not a motion.",
+      "Heavy customization blocks A/B testing. No isolation of opening lines, metrics, or value props.",
+      "Outside core SaaS, messaging reads generic. Manufacturing specifically sounds like SaaS talking to SaaS.",
+      "LinkedIn replies beat phone and email. That's a signal, but I want to audit email deliverability before I read too much into it."
+    ],
+    whitespace: [
+      "Is email deliverability actually healthy? Domain reputation, spam placement, warm-up status?",
+      "What catalyst-based cohorts would let us run real tests? \"New CFO\" accounts, \"announced price change\" accounts, \"just raised\" accounts.",
+      "What does CFO-level messaging look like today compared to ops-level? Darren wants more CFO conversations. The copy should reflect that.",
+      "Which reps write the best emails and what patterns are they using? Steal from the top and systematize it."
+    ]
+  },
+  {
+    id: 'systems',
+    num: '05',
+    eyebrow: 'Bucket 05 · Stack',
+    title: 'Systems and enablement',
+    subtitle: 'Tool sprawl, Cerebro, AI adoption.',
+    why: "Tool sprawl eats prospecting time. Every minute stitching data together is a minute not spent on a buyer.",
+    mapsTo: ['ttv', 'pipeline'],
+    known: [
+      "The workflow spans Cerebro, Sales Navigator, ZoomInfo, and Outreach. Four tools for one motion.",
+      "The tools don't connect cleanly. Manual verification is still required.",
+      "Some catalyst data in Cerebro is stale. Nobody owns freshness.",
+      "The new sequence builder supports natural language and cohort generation. That's the unlock if we use it right.",
+      "Company culture is AI-forward. Glean is normalized. Approved tools exist."
+    ],
+    whitespace: [
+      "What is the end-to-end rep workflow in actual minutes? Time-on-task is the honest number, not what the stack looks like.",
+      "When data conflicts across sources, which wins today and is that the right call?",
+      "Who owns Cerebro catalyst freshness? If it's nobody, there's a quick win.",
+      "What AI-assisted workflows are top performers already running quietly? Legitimize and spread those."
+    ]
+  }
+];
+
+const STORAGE_KEY = 'zuora-insight-findings-v2';
+
+let state = {
+  findings: {},
+  expanded: { pipeline: true },
+  addingTo: null,
+  newFinding: { note: '', source: '', tags: [] }
+};
+
+// ============ Storage ============
+async function loadState() {
+  try {
+    const result = await window.storage.get(STORAGE_KEY);
+    if (result?.value) {
+      state.findings = JSON.parse(result.value);
+    }
+  } catch (e) {
+    // no saved data yet, fine
+  }
+  render();
+}
+
+async function saveFindings() {
+  try {
+    await window.storage.set(STORAGE_KEY, JSON.stringify(state.findings));
+  } catch (e) {
+    console.error('Save failed', e);
+  }
+}
+
+// ============ Helpers ============
+function totalFindings() {
+  return Object.values(state.findings).reduce((sum, arr) => sum + (arr?.length || 0), 0);
+}
+
+function priorityLabel(id) {
+  return PRIORITIES.find(p => p.id === id)?.label || id;
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// ============ Event handlers ============
+function toggleBucket(id) {
+  state.expanded[id] = !state.expanded[id];
+  render();
+}
+
+function startAdd(id) {
+  state.addingTo = id;
+  state.newFinding = { note: '', source: '', tags: [] };
+  render();
+}
+
+function cancelAdd() {
+  state.addingTo = null;
+  state.newFinding = { note: '', source: '', tags: [] };
+  render();
+}
+
+function updateFinding(field, value) {
+  state.newFinding[field] = value;
+  updateSaveButton();
+}
+
+function toggleTag(tagId) {
+  const tags = state.newFinding.tags;
+  const idx = tags.indexOf(tagId);
+  if (idx >= 0) tags.splice(idx, 1);
+  else tags.push(tagId);
+  render();
+  const noteEl = document.getElementById('finding-note');
+  if (noteEl) noteEl.focus();
+}
+
+async function saveFinding() {
+  const bucketId = state.addingTo;
+  if (!bucketId || !state.newFinding.note.trim()) return;
+
+  if (!state.findings[bucketId]) state.findings[bucketId] = [];
+  state.findings[bucketId].push({
+    id: Date.now(),
+    note: state.newFinding.note.trim(),
+    source: state.newFinding.source.trim(),
+    tags: [...state.newFinding.tags],
+    date: new Date().toISOString().slice(0, 10)
+  });
+
+  state.addingTo = null;
+  state.newFinding = { note: '', source: '', tags: [] };
+  await saveFindings();
+  render();
+}
+
+async function deleteFinding(bucketId, findingId) {
+  if (!state.findings[bucketId]) return;
+  state.findings[bucketId] = state.findings[bucketId].filter(f => f.id !== findingId);
+  await saveFindings();
+  render();
+}
+
+function updateSaveButton() {
+  const btn = document.getElementById('save-finding-btn');
+  if (btn) btn.disabled = !state.newFinding.note.trim();
+}
+
+// ============ Render ============
+function render() {
+  document.getElementById('stat-findings').textContent = totalFindings();
+  const container = document.getElementById('buckets');
+  container.innerHTML = BUCKETS.map(renderBucket).join('');
+
+  // wire up form events after render
+  if (state.addingTo) {
+    const noteEl = document.getElementById('finding-note');
+    const sourceEl = document.getElementById('finding-source');
+    if (noteEl) {
+      noteEl.value = state.newFinding.note;
+      noteEl.addEventListener('input', e => updateFinding('note', e.target.value));
+      noteEl.focus();
+    }
+    if (sourceEl) {
+      sourceEl.value = state.newFinding.source;
+      sourceEl.addEventListener('input', e => updateFinding('source', e.target.value));
+    }
+  }
+}
+
+function renderBucket(bucket) {
+  const isOpen = state.expanded[bucket.id];
+  const bucketFindings = state.findings[bucket.id] || [];
+  const isAdding = state.addingTo === bucket.id;
+
+  return `
+    <div class="bucket ${isOpen ? 'open' : ''}">
+      <button class="bucket-header" onclick="toggleBucket('${bucket.id}')">
+        <div class="bucket-header-left">
+          <p class="bucket-eyebrow">
+            <span class="bucket-number">${bucket.num}</span>
+            ${escapeHtml(bucket.eyebrow.replace(/^Bucket \d+ · /, ''))}
+          </p>
+          <h2 class="bucket-title">
+            ${escapeHtml(bucket.title)}
+            ${bucketFindings.length > 0 ? `<span class="count-pill">${bucketFindings.length} logged</span>` : ''}
+          </h2>
+          <p class="bucket-subtitle">${escapeHtml(bucket.subtitle)}</p>
+        </div>
+        <svg class="chevron" width="18" height="18"><use href="#i-chev"/></svg>
+      </button>
+      ${isOpen ? `
+        <div class="bucket-body">
+          <div class="why-box">
+            <p class="why-label">Why this bucket matters</p>
+            <p>${escapeHtml(bucket.why)}</p>
+          </div>
+
+          <div class="section">
+            <p class="section-eyebrow">Maps to leadership priority</p>
+            <div class="tags">
+              ${bucket.mapsTo.map(pid => `
+                <span class="tag"><span class="dot"></span>${escapeHtml(priorityLabel(pid))}</span>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="section">
+            <p class="section-eyebrow">What I know <span class="count">· ${bucket.known.length}</span></p>
+            <ul class="list">
+              ${bucket.known.map(item => `
+                <li class="list-item">
+                  <svg class="list-icon icon-known"><use href="#i-check"/></svg>
+                  <span>${escapeHtml(item)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="section">
+            <p class="section-eyebrow">Whitespace <span class="count">· ${bucket.whitespace.length}</span></p>
+            <ul class="list">
+              ${bucket.whitespace.map(item => `
+                <li class="list-item">
+                  <svg class="list-icon icon-whitespace"><use href="#i-circle"/></svg>
+                  <span>${escapeHtml(item)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          ${bucketFindings.length > 0 ? `
+            <div class="section">
+              <p class="section-eyebrow">My findings <span class="count">· ${bucketFindings.length}</span></p>
+              ${bucketFindings.map(f => `
+                <div class="finding">
+                  <p class="finding-text">${escapeHtml(f.note)}</p>
+                  <div class="finding-meta">
+                    ${f.source ? `<span>${escapeHtml(f.source)}</span><span class="sep">·</span>` : ''}
+                    <span>${escapeHtml(f.date)}</span>
+                    ${f.tags?.length ? `<span class="sep">·</span>` + f.tags.map(t =>
+                      `<span class="finding-tag">${escapeHtml(priorityLabel(t))}</span>`
+                    ).join('') : ''}
+                  </div>
+                  <button class="finding-delete" onclick="deleteFinding('${bucket.id}', ${f.id})" aria-label="Delete">
+                    <svg width="14" height="14"><use href="#i-x"/></svg>
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="section">
+            ${isAdding ? `
+              <div class="add-form">
+                <label class="form-label" for="finding-note">Finding</label>
+                <textarea id="finding-note" placeholder="What did I learn? Keep it specific."></textarea>
+
+                <label class="form-label" for="finding-source">Source</label>
+                <input type="text" id="finding-source" placeholder="1:1 with Andrea, ride-along with Sarah, Cerebro audit, Darren's MBR recap..." />
+
+                <label class="form-label">Tag to leadership priority</label>
+                <div class="tag-picker">
+                  ${PRIORITIES.map(p => `
+                    <button type="button" class="tag-option ${state.newFinding.tags.includes(p.id) ? 'active' : ''}" onclick="toggleTag('${p.id}')">
+                      ${escapeHtml(p.label)}
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="form-actions">
+                  <button id="save-finding-btn" class="btn btn-primary" onclick="saveFinding()" ${!state.newFinding.note.trim() ? 'disabled' : ''}>
+                    Save finding
+                  </button>
+                  <button class="btn btn-outline" onclick="cancelAdd()">Cancel</button>
+                </div>
+              </div>
+            ` : `
+              <button class="add-btn" onclick="startAdd('${bucket.id}')">
+                <svg width="16" height="16"><use href="#i-plus"/></svg>
+                Log a finding
+              </button>
+            `}
+          </div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+// ============ Init ============
+loadState();
+</script>
+</body>
+</html>
